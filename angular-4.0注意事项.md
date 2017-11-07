@@ -12,3 +12,23 @@
 ### 1、 如生成导航栏组件：（angular 4.0核心是组件）
     - ng g component navbar
     - 该命令会生成四个文件：html、css、ts、spec.ts(用于测试)，并且更新app.module.ts（在declarations可以看到新生成的组件）
+
+## 三、值绑定
+### 1、插值表达式 {{}}
+### 2、属性绑定:把html的属性跟控制器上的一个属性绑定。   [src]="imgUrl"
+    - 样式绑定：[class.empty]="star" (star是布尔值，为true时，生效)
+### 3、事件绑定：(click)="toProductDetails()"
+
+## 四、组件
+### 1、输入属性 @Input()
+    - 如何将父组件中的数据通过输入属性传递给子组件。
+
+## 五、路由
+- ng new router --routing
+### 1、在路由时传递数据
+- 在查询参数中传递数据
+- 在路由路径中传递数据
+- 在路由配置中传递数据
+
+
+
