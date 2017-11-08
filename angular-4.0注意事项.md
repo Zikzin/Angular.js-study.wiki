@@ -37,5 +37,68 @@
 
 - 在路由配置中传递数据
 
+### 2、重定向路由
+- 在用户访问一个特定的地址时，将其重定向到另一个指定的地址。
+  - www.aaa.com -> www.aaa.com/products
+  - wwww.aaa.com/x -> www.aaa.com/y
+
+### 3、子路由
+
+- {path:'home',component:HomeComponent}
+  
+- {path:'home',component:HomeComponent,
+
+   children:[
+
+    {
+
+      path:'',component:XxxComponent,
+
+    },
+
+    {
+
+      path:'/yyy',component:YyyComponent
+
+    }
+
+   ]
+
+  }
+
+
+### 4、辅助路由
+
+<router-outlet></router-outlet>
+
+<router-outlet name="aux"></router-outlet>
+
+
+
+{path: 'xxx',component: XxxComponent,outlet:'aux'}
+
+{path: 'yyy',component: YyyComponent,outlet:'aux'}
+
+
+
+<a [routerLink] = "[ '/home' , {outlets:{aux: 'xxx'}}]"> Xxx </a>
+
+<a [routerLink] = "[ '/product' , {outlets:{aux: 'yyy'}}]"> Yyy </a>
+
+
+### 5、路由守卫
+- 使用场景：
+  - 只有当用户已经登录并拥有某些权限时才能进入某些路由。
+  - 一个由多个表单组件组成的向导，例如注册流程，用户只有在当前路由的组件中填写了满足要求的信息才可以导航到下一个路由。
+  - 当用户未执行保存操作而试图离开当前导航时提醒用户。
+
+- 路由守卫类型：
+ - CanActive: 处理导航到某路由的情况。
+ - CanDeactivate: 处理从当前路由离开的情况。
+ - Resolve: 在路由激活之前获取路由数据。（在进到组件之前，先拿到组件需要的数据，如果拿不到想要的数据，或者数据出错，就跳到比如提示页，就不再进入目标路由。）
+
+
+
+
 
 
