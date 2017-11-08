@@ -1,5 +1,6 @@
 ## 一、如何设置第三方依赖
 ### 1、将第三方类库安装到本地，用npm ：如 $ npm install jquery --save
+
 ### 2、将类库引到项目中：angular-cli.json
     - "style":["../node_modules/bootstrap/dist/css/bootstrap.css],
     - "scripts":[../node_modules/bootstrap/dist/js/bootstrap.js ,  ../node_modules/jquery/dist/jquery.js]
@@ -8,23 +9,30 @@
       - npm install @types/jquery --save-dev
       - npm install @types/bootstrap --save-dev
 
+
 ## 二、命令行
 ### 1、 如生成导航栏组件：（angular 4.0核心是组件）
     - ng g component navbar
     - 该命令会生成四个文件：html、css、ts、spec.ts(用于测试)，并且更新app.module.ts（在declarations可以看到新生成的组件）
 
+
 ## 三、值绑定
 ### 1、插值表达式 {{}}
+
 ### 2、属性绑定:把html的属性跟控制器上的一个属性绑定。   [src]="imgUrl"
     - 样式绑定：[class.empty]="star" (star是布尔值，为true时，生效)
+
 ### 3、事件绑定：(click)="toProductDetails()"
+
 
 ## 四、组件
 ### 1、输入属性 @Input()
     - 如何将父组件中的数据通过输入属性传递给子组件。
 
+
 ## 五、路由
 - ng new router --routing
+
 ### 1、在路由时传递数据
 
 - 在查询参数中传递数据
@@ -87,6 +95,7 @@
 
 
 ### 5、路由守卫
+
 - 使用场景：
   - 只有当用户已经登录并拥有某些权限时才能进入某些路由。
   - 一个由多个表单组件组成的向导，例如注册流程，用户只有在当前路由的组件中填写了满足要求的信息才可以导航到下一个路由。
