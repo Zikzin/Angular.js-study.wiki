@@ -114,11 +114,29 @@
 
 ## 六、数据绑定
 - ng4中默认的是单向数据绑定，所谓单向指 a、将组件控制器属性的变化反映到模板上，例如1和2。  b、将模板上的事件绑定到组件控制器的方法上。如3。
-### 1、使用插值表达式将一个表达式的值显示在模板上。
-- <h1>{{title}}</h1>
 
-### 2、使用方括号将html标签的一个属性绑定到一个表达式上。
+### 1、使用插值表达式将一个表达式的值显示在模板上。（插值表达式）
+- <h1>{{title}}</h1>
+- 插值表达式=属性绑定
+
+### 2、使用方括号将html标签的一个属性绑定到一个表达式上。（属性绑定）
 - <img [src] = "imgUrl">
+- html属性与dom属性的区别：
+
+  - `<input value="Tom" (input)="doOnTnput($event)">
+    
+    doOnTnput(event:any){
+
+        console.log(event.target.value);  // dom属性，根据输入框输入内容而改变，指定当前值
+
+        console.log(event.target.getAttribute('value')); // 得到html属性，保持不变的，这里就是Tom，指定初始值
+
+    }`
+
+  - 
+
+
+
 
 ### 3、使用小括号将组件控制器的一个方法绑定为模板上一个事件的处理器。(事件绑定)
 - <button (click) = "toDetail()">商品详情</button>
