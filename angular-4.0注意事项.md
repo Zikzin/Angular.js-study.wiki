@@ -172,4 +172,9 @@
   `<div [ngStyle]="{'font-style':this.canSave?'italic':'normal'}"></div>`
 
 
+### 6、双向绑定 [(ngModel)]
+- 常见用于表单处理，用在特殊的表单元素上，用在div span等没用处的。
 
+- `<input [value]="name" (input)="doOnInput($event)">{{name}}  // 既要绑定属性，也要绑定事件`
+
+- `<input [(ngModel)]="name">  // 用ngModel来绑定`
