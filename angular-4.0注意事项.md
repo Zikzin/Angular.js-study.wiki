@@ -178,3 +178,18 @@
 - `<input [value]="name" (input)="doOnInput($event)">{{name}}  // 既要绑定属性，也要绑定事件`
 
 - `<input [(ngModel)]="name">  // 用ngModel来绑定`
+
+### 7、管道
+- 常用内置管道：
+  - uppercase、lowercase、
+  - date:'yyyy-MM-dd HH:mm:ss'、
+  - number:'2.1-4'(2，表示小数点前有几位，1表示最小的小数位，4表示最多小数保持几位)
+  - async 处理页面上异步的流
+
+- 自定义管道：ng g pipe pipe/multiple
+  - 上面的指令会自动在模块的declarations里（跟组件一样）
+  - @pipe({ })
+
+- 如：将原始值到输出值的改变
+
+  - `<p>我的生日是{{birthday | date | uppercase}}</p>`
