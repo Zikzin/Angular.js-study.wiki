@@ -115,9 +115,9 @@
 ## 六、数据绑定
 - ng4中默认的是单向数据绑定，所谓单向指 a、将组件控制器属性的变化反映到模板上，例如1和2。  b、将模板上的事件绑定到组件控制器的方法上。如3。
 
-### 1、使用插值表达式将一个表达式的值显示在模板上。（插值表达式）
+### 1、使用插值表达式将一个表达式的值显示在模板上。（插值表达式是dom属性绑定）
 - <h1>{{title}}</h1>
-- 插值表达式=属性绑定
+- 插值表达式 = 属性绑定
 
 ### 2、使用方括号将html标签的一个属性绑定到一个表达式上。（属性绑定）
 - <img [src] = "imgUrl">
@@ -127,17 +127,49 @@
     
     doOnTnput(event:any){
 
+        console.log(event);  // 拿到这个事件的所有属性
+
         console.log(event.target.value);  // dom属性，根据输入框输入内容而改变，指定当前值
 
         console.log(event.target.getAttribute('value')); // 得到html属性，保持不变的，这里就是Tom，指定初始值
 
     }`
 
-  - 
-
+  - `<button disable>点击</button>`
+    - 添加或删除disable的html属性会禁用或启用按钮，但这个html属性的值是无关紧要的，如disable="false"不禁用按钮，都没有用，但是可以通过设置dom属性的disable的值设置。这就是dom属性的价值。
 
 
 
 ### 3、使用小括号将组件控制器的一个方法绑定为模板上一个事件的处理器。(事件绑定)
 - <button (click) = "toDetail()">商品详情</button>
 - <button (click) = "save = true"></button>
+
+### 4、html属性与dom属性的关系
+- （1）少量html属性和 dom属性之间有着1:1的映射，如id。
+- （2）有些html属性没有对应的dom属性，如colspan。
+- （3）有些dom属性没有对应的html属性，如textContent。
+- （4）就算名字相同，html 属性和dom 属性也不是同一样东西。
+- （5）html 属性的值指定了初始值，dom属性的值表示当前值,dom属性的值可以改变，html属性的值不能改变。
+- （6）模板绑定是通过dom属性和事件来工作的，而不是html属性。
+
+### 5、html属性绑定
+- 基本属性绑定 
+  
+  `<td [attr.colspan]="tableColspan">somthing</td>`
+
+- css类绑定 
+
+  `<div class="aa bb" [class]="someExpression"></div>`
+  
+  `<div [class.special]="isSpecial"></div>`
+
+  `<div [ngClass]="{aa:isA,bb:isB}"></div>`
+
+- 样式绑定
+
+  `<div [style.color]="isSpecial?'red':'blue'"></div>`
+
+  `<div [ngStyle]="{'font-style':this.canSave?'italic':'normal'}"></div>`
+
+
+
